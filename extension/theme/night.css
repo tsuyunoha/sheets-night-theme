@@ -1,0 +1,95 @@
+/*
+ * 只把試算表的「外框」變暗，儲存格、插入的圖片和圖表都維持原樣。
+ * 做法是把外框各部分的明暗反轉，再把色相轉回來。
+ * invert(0.9)：白底變 #1a1a1a、黑字變 #e6e6e6，避免純黑配純白太刺眼。
+ */
+@media screen {
+  html:not(.night-theme-off) {
+    --night: invert(0.9) hue-rotate(180deg);
+    --night-undo: invert(1) hue-rotate(180deg);
+
+    /* 試算表首頁（檔案清單）：沒有儲存格，整頁一起反轉 */
+    &:has(body):not(:has(#docs-editor-container)) {
+      background: #fff;
+      filter: var(--night);
+    }
+
+    /* 外框後面的底色 */
+    body:has(#docs-editor-container),
+    #docs-editor-container,
+    #docs-editor,
+    .grid-container {
+      background-color: #1c1e20 !important;
+    }
+
+    /* 標題列、選單列、工具列、資料編輯列 */
+    #docs-chrome {
+      position: relative;
+      z-index: 1;
+      filter: var(--night);
+    }
+
+    /* 選單、右鍵選單、對話框、側邊欄、提示：都直接放在 body 底下 */
+    body:has(#docs-editor-container)
+      > :is([class], [id]):not(#docs-chrome, #docs-editor-container, #docs-sidebar-container, .modal-dialog-bg, .goog-modalpopup-bg),
+    #docs-sidebar-container > *,
+    /* 沒有名稱的外層只反轉裡面的東西，否則彈出位置會跑掉；.input-box 是編輯中的儲存格 */
+    body:has(#docs-editor-container) > div:not([class], [id]) > :not(.input-box, .modal-dialog-bg, .goog-modalpopup-bg) {
+      filter: var(--night);
+    }
+
+    /* 下方的工作表分頁列 */
+    #docs-editor > :not(#waffle-grid-container, .waffle-revisions-container) {
+      filter: var(--night);
+    }
+
+    /* 捲軸、凍結列的把手，以及浮在欄標題上的按鈕 */
+    .freezebar-handle,
+    .grid-container > :is([class^="grid-shim"], .native-scrollbar, .jfk-freestanding-menu-button) {
+      filter: var(--night);
+    }
+
+    /* 表格最下方的「新增更多列」，補上底色才看得清楚 */
+    .waffle-footer-container {
+      background: #fff;
+      filter: var(--night);
+    }
+
+    /* 欄列標題和儲存格畫在同一張畫布上，所以在標題上方蓋一層反轉濾鏡 */
+    .row-headers-background,
+    .column-headers-background {
+      z-index: 3;
+      background: none;
+      backdrop-filter: var(--night);
+      pointer-events: none;
+    }
+
+    .row-headers-background {
+      anchor-name: --row-headers;
+    }
+
+    /* 避開左上角，不要和列標題重疊而反轉兩次 */
+    .column-headers-background {
+      left: anchor(--row-headers right) !important;
+      width: calc(100% - 16px - anchor-size(--row-headers width)) !important;
+    }
+
+    /* 對話框後面的黑色遮罩，維持黑色 */
+    [class$="-dialog__scrim"],
+    /* 挑選顏色的色塊再反轉一次，才接近實際套用的顏色 */
+    [class$="-colorswatch"],
+    .docs-material-color-swatch-color,
+    .goog-color-menu-button-indicator,
+    .waffle-banding-sidebar-color-preview,
+    .docs-preview-palette-item,
+    .docs-sheet-tab-color,
+    .docs-sheet-all-sheet-menu-item-swatch {
+      filter: var(--night-undo);
+    }
+
+    /* 外框裡的照片和頭像再反轉一次，恢復接近原本的顏色 */
+    :is(img, video, image):not([class*="icon"], .grid-container *, .input-box *, .waffle-revisions-container *) {
+      filter: var(--night-undo);
+    }
+  }
+}

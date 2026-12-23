@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "試算表夜晚主題 | Sheets Night Theme",
+  "version": "1.3.0",
+  "description": "讓 Google 試算表的外框和選單變暗，不改動儲存格內容。| Dark interface for Google Sheets that leaves your cells untouched.",
+  "permissions": [
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://docs.google.com/spreadsheets/*"
+      ],
+      "css": [
+        "theme/night.css"
+      ],
+      "js": [
+        "theme/night.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://docs.google.com/spreadsheets/*"
+      ],
+      "js": [
+        "theme/canvas-frame.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ],
+  "action": {
+    "default_title": "試算表夜晚主題",
+    "default_icon": {
+      "16": "icons/on16.png",
+      "32": "icons/on32.png"
+    }
+  },
+  "icons": {
+    "16": "icons/on16.png",
+    "32": "icons/on32.png",
+    "48": "icons/on48.png",
+    "128": "icons/on128.png"
+  }
+}
