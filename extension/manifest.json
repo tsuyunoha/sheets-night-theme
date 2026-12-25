@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "試算表夜晚主題 | Sheets Night Theme",
-  "version": "1.3.0",
+  "version": "1.3.2",
   "description": "讓 Google 試算表的外框和選單變暗，不改動儲存格內容。| Dark interface for Google Sheets that leaves your cells untouched.",
   "permissions": [
     "storage"

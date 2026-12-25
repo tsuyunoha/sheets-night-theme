@@ -38,9 +38,44 @@
       filter: var(--night);
     }
 
-    /* 下方的工作表分頁列 */
+    /* 下方的工作表分頁列。分頁色條不能套濾鏡（套了再反轉也還原不回原色），
+       所以只反轉色條以外的部分，包住色條的外層直接指定深色 */
     #docs-editor > :not(#waffle-grid-container, .waffle-revisions-container) {
-      filter: var(--night);
+      /* 裡面沒有色條的部分，整塊反轉 */
+      &:not(:has(.docs-sheet-tab-color)) {
+        filter: var(--night);
+      }
+
+      &:has(.docs-sheet-tab-color),
+      & :has(.docs-sheet-tab-color) {
+        background-color: #1c1e20 !important;
+        background-image: none !important;
+        border-color: #3c4043 !important;
+        box-shadow: none !important;
+
+        > :not(:has(.docs-sheet-tab-color), .docs-sheet-tab-color) {
+          filter: var(--night);
+        }
+      }
+
+      /* 滑鼠移上去的分頁、目前的分頁 */
+      & .docs-sheet-tab:hover {
+        background-color: #2a2d31 !important;
+      }
+
+      & .docs-sheet-active-tab {
+        background-color: #29313d !important;
+      }
+
+      /* 分頁裡的內層一律透明，底色只由分頁本身決定，才不會出現色塊 */
+      & .docs-sheet-tab *:not(.docs-sheet-tab-color) {
+        background-color: transparent !important;
+      }
+
+      /* 色條稍微降低鮮豔度和亮度，色相不變。數字越接近 1 越接近原色 */
+      & .docs-sheet-tab-color {
+        filter: saturate(0.7) brightness(0.9);
+      }
     }
 
     /* 捲軸、凍結列的把手，以及浮在欄標題上的按鈕 */
@@ -82,7 +117,6 @@
     .goog-color-menu-button-indicator,
     .waffle-banding-sidebar-color-preview,
     .docs-preview-palette-item,
-    .docs-sheet-tab-color,
     .docs-sheet-all-sheet-menu-item-swatch {
       filter: var(--night-undo);
     }
